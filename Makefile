@@ -8,13 +8,13 @@ metadata:
 	@solana program dump --url mainnet-beta metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s metadata.so && mv metadata.so target/deploy/metadata.so
 
 build: metadata
-	@cd program && cargo build-sbf
+	@cd program && cargo build-sbf --arch v0
 
 test: metadata
-	@cd program && cargo test-sbf
+	@cd program && cargo test-sbf --arch v0
 
 example: build
-	@cd example && cargo test-sbf
+	@cd example && cargo test-sbf --arch v0
 
 docs:
 	cargo doc --workspace --no-deps --open
